@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page | The Odin Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- nav bar -->
+  <div class="nav-container">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#home" class="logo">LARO!</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#info">Heroes</a></li>
+        <li><a href="#quote">Highlights</a></li>
+        <li><a href="#cta">Quote</a></li>
+      </ul>
+      <a href="#account" class="btn-account">MyAccount</a>
+    </nav>
+  </div>
+
+
+  <!-- section 1 -->
+  <header id="home" class="hero-wrapper">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1><span class="highlight-green">Welcome!</span><br> to my <span class="highlight-2">MLBB</span> website.</h1>
+        </div>
+
+        <div class="hero-image">
+          <img src="images/ako1.jpg" alt="BEST JUNGLEr">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- section 2 -->
+<!-- section 2 -->
+  <section id="info" class="info-section">
+    <div class="container">
+      <h2>Favorite Heroes</h2>
+      <div class="cards-container">
+        <div class="card">
+          <div class="card-box">
+            <img src="images/yss.jpg" alt="Hero 1">
+          </div>
+          <p> #1 Yi-sun-shin</p>
+        </div>
+        <div class="card">
+          <div class="card-box">
+            <img src="images/fanny.jpg" alt="Hero 2">
+          </div>
+          <p> #2 Fanny</p>
+        </div>
+        <div class="card">
+          <div class="card-box">
+            <img src="images/hirara.jpe" alt="Hero 3">
+          </div>
+          <p> #3 Hirara</p>
+        </div>
+        <div class="card">
+          <div class="card-box">
+            <img src="images/suyou.jpeg" alt="Hero 4">
+          </div>
+          <p> #4 Suyou</p>
+        </div>
+        <div class="card">
+          <div class="card-box">
+            <img src="images/nolan.jpe" alt="Hero 5">
+          </div>
+          <p> #5 Nolan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- section 3 -->
+  <section id="quote" class="video-section">
+    <div class="container video-container">
+      <h2>Gameplay Highlights</h2>
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-box">
+            <video src="media/highlights1.mp4" controls muted loop playsinline></video>
+          </div>
+          <p>FANNY HIGHLIGHTS</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-box">
+            <video src="media/highlights2.mp4" controls muted loop playsinline></video>
+          </div>
+          <p>NOLAN HIGHLIGHTS</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-box">
+            <video src="media/highlights3.mp4" controls muted loop playsinline></video>
+          </div>
+          <p>SUYOU HIGHLIGHTS</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- section 4 -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <div class="cta-banner">
+        <blockquote class="cta-quote">
+          <p class="cta-quote-text">
+            “Every defeat is just data for your next comeback. Whether in the Land of Dawn or in real life, discipline and teamwork turn ordinary players into champions.”
+          </p>
+          <footer class="cta-quote-author">
+            — <cite>Karl “KarlTzy” Nepomuceno</cite>, 2x MLBB World Champion
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- section 5 -->
+    <section id="account" class="account-section">
+      <div class="container">
+        <h2>MyAccount</h2>
+        <div class="account-card">
+          <div class="account-profile">
+            <img src="images/ako.jpg" alt="Jomarie Flores MLBB Avatar" class="account-avatar">
+            <div class="account-info">
+              <h3>Jomarie Flores <span class="rank-badge">Mythical Immortal</span></h3>
+              <p class="account-ign">IGN: <strong>STLLR.</strong> &bull; ID: 1629444085 (11988)</p>
+              <p class="account-role">Main Role: Jungler</p>
+              <p class="account-squad">Squad: MAC ESPORTS</p>
+            </div>
+          </div>
+
+          <div class="account-stats">
+            <div class="stat-box">
+              <span class="stat-value">213</span>
+              <span class="stat-label">Stars</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">78.5%</span>
+              <span class="stat-label">Win Rate</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">240</span>
+              <span class="stat-label">MVP</span>
+            </div>
+            
+          </div>
+
+          <a href="#home" class="btn btn-account-action">Back to Top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

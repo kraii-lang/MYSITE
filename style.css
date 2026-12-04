@@ -1,0 +1,556 @@
+/* ================================================================
+   PART 0: GLOBAL RESET & SHARED UTILITIES
+   (Applies across the entire page)
+   ================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #070B19;
+  color: #F8FAFC;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+header[id], section[id] {
+  scroll-margin-top: 96px;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #39FF14;
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 48px;
+  color: #39FF14;
+  text-shadow: 0 0 16px #132A5E;
+  text-align: center;
+}
+
+.btn, .btn-account {
+  display: inline-block;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn {
+  padding: 10px 32px;
+  font-size: 18px;
+}
+
+
+/* ================================================================
+   PART 1: STICKY NAVIGATION BAR (.nav-container)
+   ================================================================ */
+.nav-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #070B19;
+  border-bottom: 1px solid #1E293B;
+  padding: 20px max(24px, calc((100% - 1200px) / 2));
+  box-shadow: 0 4px 20px #070B19;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  gap: 28px; /* Space between Quote and the MyAccount button on the right */
+}
+
+.logo {
+    margin-left: 32px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #39FF14;
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px #132A5E;
+}
+
+.nav-links {
+  margin-left: 530px; /* Pushes all links + MyAccount to the right side */
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  display: inline-block;
+  font-size: 18px;
+  color: #E2E8F0;
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #00F5D4;
+  transform: scale(1.1);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.btn-account {
+  padding: 8px 20px;
+  font-size: 16px;
+  color: #F8FAFC;
+  border: 2px solid #39FF14;
+  box-shadow: 0 0 12px #132A5E;
+}
+
+.btn-account:hover {
+  background: #39FF14;
+  color: #070B19;
+  box-shadow: 0 0 20px #39FF14;
+  transform: scale(1.05);
+}
+
+
+/* ================================================================
+   PART 2: SECTION 1 — HERO BANNER (#home)
+   ================================================================ */
+.hero-wrapper {
+  background: radial-gradient(circle at 80% 50%, #132A5E 0%, #070B19 70%);
+  overflow-x: hidden;
+  border-bottom: 1px solid #1E293B;
+}
+
+.hero-container {
+  padding: 60px 24px 100px;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.highlight-green {
+  color: #39FF14;
+  font-size: 105px;
+  text-shadow: 0 0 25px #132A5E;
+}
+
+.highlight-2 {
+  color: #36c6ff;
+}
+
+.hero-image {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 -80px 0 auto;
+  border: 2px solid #00F5D4;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 32px #132A5E;
+}
+
+.hero-image img {
+  width: 100%;
+  display: block;
+}
+
+
+/* ================================================================
+   PART 3: SECTION 2 — INFORMATION CARDS (#info)
+   ================================================================ */
+.info-section {
+  background: #0F172A;
+  padding: 64px 0 100px;
+  text-align: center;
+}
+
+.info-section h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 48px;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap; /* Forces all 5 boxes onto one straight horizontal line */
+  gap: 24px;         /* Tighter gap so all 5 fit cleanly inside 1024px */
+}
+
+.card {
+  flex: 1;           /* Lets all 5 cards share the row evenly */
+  max-width: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #1E293B;
+  border: 3px solid #00F5D4;
+  border-radius: 16px;
+  overflow: hidden; /* Clips the image cleanly inside the rounded border */
+  box-shadow: 0 6px 20px #070B19;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Fills the square without stretching or squishing */
+  display: block;
+}
+
+.card-box:hover {
+  transform: translateY(-6px);
+  border-color: #39FF14;
+  box-shadow: 0 10px 26px #132A5E;
+}
+
+.card p {
+  color: #94A3B8;
+}
+
+
+/* ================================================================
+   PART 4: SECTION 3 — VIDEO HIGHLIGHTS (#quote)
+   ================================================================ */
+.video-section {
+  background: #070B19;
+  border-block: 1px solid #1E293B;
+  padding: 80px 0 100px;
+  text-align: center;
+}
+
+.video-container {
+  max-width: 1140px; /* Slightly wider than Section 2's 1024px so the 3 video boxes look larger */
+}
+
+.video-section h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 48px;
+  color: #39FF14;
+  text-shadow: 0 0 16px #132A5E;
+  text-align: center;
+}
+
+.videos-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap; /* Keeps all 3 video boxes in one straight horizontal line */
+  gap: 28px;
+}
+
+.video-card {
+  flex: 1;           /* Gives each of the 3 video boxes ~350px width (vs 170px in Section 2) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-box {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Widescreen video shape, larger than Section 2's 1:1 squares */
+  background: #1E293B;
+  border: 3px solid #00F5D4;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px #070B19;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-box:hover {
+  transform: translateY(-6px);
+  border-color: #39FF14;
+  box-shadow: 0 10px 28px #132A5E;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-card p {
+  font-size: 16px;
+  color: #94A3B8;
+}
+
+/* ================================================================
+   PART 5: SECTION 4 — MOTIVATIONAL QUOTE BANNER (#cta)
+   ================================================================ */
+.cta-section {
+  background: #0F172A;
+  padding: 90px 0;
+}
+
+.cta-banner {
+  background: linear-gradient(135deg, #00F5D4 0%, #39FF14 100%);
+  color: #070B19;
+  border-radius: 14px;
+  padding: 48px 64px;
+  box-shadow: 0 12px 32px #070B19;
+}
+
+.cta-quote {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-quote-text {
+  font-size: 24px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.4;
+  color: #070B19;
+  margin-bottom: 14px;
+}
+
+.cta-quote-author {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0F172A;
+  text-align: right;
+}
+
+.cta-quote-author cite {
+  font-style: normal;
+}
+
+/* ================================================================
+   PART 6: SECTION 5 — MY ACCOUNT (#account)
+   ================================================================ */
+.account-section {
+  background: radial-gradient(circle at 20% 50%, #132A5E 0%, #070B19 75%);
+  padding: 80px 0 100px;
+  border-top: 1px solid #1E293B;
+}
+
+.account-section h2 {
+  font-size: 36px;
+  font-weight: 900;
+  color: #39FF14;
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 0 0 16px #132A5E;
+}
+
+.account-card {
+  background: #0F172A;
+  border: 2px solid #00F5D4;
+  border-radius: 16px;
+  padding: 36px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  box-shadow: 0 0 30px #070B19;
+}
+
+.account-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.account-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #39FF14;
+  box-shadow: 0 0 15px #132A5E;
+}
+
+.account-info h3 {
+  font-size: 24px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.rank-badge {
+  font-size: 13px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #00F5D4, #39FF14);
+  color: #070B19;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.account-ign, .account-role, .account-squad {
+  color: #94A3B8;
+}
+
+.account-ign strong {
+  color: #F8FAFC;
+}
+
+.account-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat-box {
+  background: #070B19;
+  border: 1px solid #00F5D4;
+  border-radius: 12px;
+  padding: 14px 22px;
+  text-align: center;
+  min-width: 95px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  color: #39FF14;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #CBD5E1;
+}
+
+.btn-account-action {
+  border: 2px solid #00F5D4;
+  color: #F8FAFC;
+}
+
+.btn-account-action:hover {
+  background: #00F5D4;
+  color: #070B19;
+  box-shadow: 0 0 18px #00F5D4;
+  transform: scale(1.05);
+}
+
+
+/*PART 7: MOBILE VIEW (@media 768px)*/
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .btn-account {
+    margin-right: 0;
+  }
+
+  /* Section 1: Hero */
+  .hero-container {
+    padding: 40px 24px 64px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+  }
+
+  .highlight-green {
+    font-size: 54px;
+  }
+
+  .hero-image {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  /* Sections 2 & 3: Info & Quote */
+  .info-section h2,
+  .video-section h2,
+  .account-section h2 {
+    font-size: 28px;
+  }
+
+  .videos-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .video-card {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .quote-author {
+    font-size: 20px;
+  }
+
+  /* Section 4: */
+  .cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 36px 24px;
+  }
+
+  /* Section 5: MyAccount */
+  .account-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .account-profile {
+    flex-direction: column;
+  }
+
+  .account-info h3 {
+    justify-content: center;
+  }
+
+  .account-stats {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
